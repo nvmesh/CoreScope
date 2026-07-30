@@ -527,7 +527,7 @@ func channelEvidence(raw, firstSeen string, c catalogChannel) bool {
 	if raw == "" {
 		return false
 	}
-	d, err := DecodePacket(raw, map[string]string{c.Name: c.KeyHex}, false)
+	d, err := DecodePacket(raw, map[string]string{c.Name: c.KeyHex}, &Config{})
 	if err != nil || d.Payload.Type != "CHAN" || strings.TrimSpace(d.Payload.Text) == "" {
 		return false
 	}
@@ -644,7 +644,7 @@ func (w *catalogKeyWorker) scanUnknownScope(ctx context.Context, fn func(payload
 			return err
 		}
 		for _, raw := range raws {
-			d, err := DecodePacket(raw, nil, false)
+			d, err := DecodePacket(raw, nil, &Config{})
 			if err != nil || d.TransportCodes == nil || d.TransportCodes.Code1 == "0000" || len(d.payloadRaw) == 0 {
 				continue
 			}

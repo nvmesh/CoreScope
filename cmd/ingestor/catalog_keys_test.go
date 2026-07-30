@@ -634,7 +634,7 @@ func TestCatalogChannel256BitSecretConfirmedAndDecoded(t *testing.T) {
 	if cs.Snapshot()["#wide"] != k32 || *kicks != 1 {
 		t.Fatalf("256-bit key not put in force (kicks=%d)", *kicks)
 	}
-	d, err := DecodePacket(frame, map[string]string{"#wide": k32}, false)
+	d, err := DecodePacket(frame, map[string]string{"#wide": k32}, &Config{})
 	if err != nil || d.Payload.Text != "Op: twofiftysix" {
 		t.Fatalf("decode with a 256-bit secret: %+v err=%v", d.Payload, err)
 	}
